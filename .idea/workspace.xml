@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="49fa8304-8231-4b39-9df5-e8eebca1229a" name="Changes" comment="" />
+    <list default="true" id="6669c566-2531-495e-a937-3c894f673c89" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gym-master/src/main/Pair.java" beforeDir="false" afterPath="$PROJECT_DIR$/gym-master/src/main/Pair.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gym-master/src/main/Timetable.java" beforeDir="false" afterPath="$PROJECT_DIR$/gym-master/src/main/Timetable.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gym-master/src/test/TimetableTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/gym-master/src/test/TimetableTest.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -10,31 +18,33 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "customColor": "",
-  "associatedIndex": 8
-}]]></component>
-  <component name="ProjectId" id="3EdIjkelcTnxZaJK2ibVYQq9yJ8" />
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 8
+}</component>
+  <component name="ProjectId" id="3Ense5kQtwRBcPBVm3V6KtTpBFO" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "JUnit.TimetableTest.executor": "Run",
+    "JUnit.TimetableTest.testGetTrainingSessionsForDayAndTime.executor": "Debug",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "develop",
     "kotlin-language-version-configured": "true"
   }
 }]]></component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="49fa8304-8231-4b39-9df5-e8eebca1229a" name="Changes" comment="" />
-      <created>1780502157613</created>
+      <changelist id="6669c566-2531-495e-a937-3c894f673c89" name="Changes" comment="" />
+      <created>1780825761675</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1780502157613</updated>
+      <updated>1780825761675</updated>
     </task>
     <servers />
   </component>

@@ -1,6 +1,6 @@
 package main;
 
-public class TrainingSession {
+public class TrainingSession implements Comparable<TrainingSession> {
     //группа
     private Group group;
     //тренер
@@ -31,5 +31,18 @@ public class TrainingSession {
 
     public TimeOfDay getTimeOfDay() {
         return timeOfDay;
+    }
+
+    @Override
+    public int compareTo(TrainingSession o) {
+
+        int hoursComparison = Integer.compare(this.timeOfDay.getHours(), o.timeOfDay.getHours());
+
+        if (hoursComparison != 0) {
+            return hoursComparison;
+        } else {
+            return Integer.compare(this.timeOfDay.getMinutes(), o.timeOfDay.getMinutes());
+        }
+
     }
 }
