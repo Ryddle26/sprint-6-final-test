@@ -3,7 +3,7 @@ import java.util.*;
 
 public class Timetable {
     private TreeMap<DayOfWeek, List<TrainingSession>> timetable;
-    private Map<Pair<DayOfWeek, TimeOfDay>, TrainingSession> sessionByDayAndTime;
+    private Map<Pair<DayOfWeek, TimeOfDay>, List<TrainingSession>> sessionByDayAndTime;
 
     public Timetable() {
         this.timetable = new TreeMap<>();
@@ -14,7 +14,6 @@ public class Timetable {
         //сохраняем занятие в расписании
         DayOfWeek dayOfWeek = trainingSession.getDayOfWeek();
         List<TrainingSession> sessionForDay = timetable.get(dayOfWeek);
-
         if (sessionForDay == null) {
             sessionForDay = new ArrayList<>();
             timetable.put(dayOfWeek, sessionForDay);
@@ -27,7 +26,14 @@ public class Timetable {
                 dayOfWeek,
                 trainingSession.getTimeOfDay()
         );
-        sessionByDayAndTime.put(key, trainingSession);
+
+        List<TrainingSession> sessionAtTime = sessionByDayAndTime.get(key);
+        if (sessionAtTime == null) {
+            sessionAtTime = new ArrayList<>();
+            sessionByDayAndTime.put(key, sessionAtTime);
+        }
+
+        sessionAtTime.add(trainingSession);
 
     }
 
@@ -41,9 +47,24 @@ public class Timetable {
         }
     }
 
-    public TrainingSession getTrainingSessionsForDayAndTime(DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
-        Pair<DayOfWeek, TimeOfDay> key = new Pair<>(dayOfWeek, timeOfDay);
-        return sessionByDayAndTime.get(key);
+    public List<TrainingSession> getTrainingSessionsForDayAndTime(DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
+        List<TrainingSession> result = new ArrayList<>();
+
+        for (Map.Entry<Pair<DayOfWeek, TimeOfDay>, List<TrainingSession>> entry : sessionByDayAndTime.entrySet()) {
+            Pair<DayOfWeek, TimeOfDay> currentKey = entry.getKey();
+            List<TrainingSession> sessions = entry.getValue();
+
+            if (currentKey.getFirst().equals(dayOfWeek) && currentKey.getSecond().equals(timeOfDay)) {
+                result.addAll(sessions);
+            }
+        }
+
+        if (result != null) {
+            return result;
+        } else {
+            return Collections.emptyList();
+        }
+
     }
 
     public List<CounterOfTrainings> getCountByCoaches() {

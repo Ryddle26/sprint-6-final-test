@@ -60,10 +60,10 @@ public class TimetableTest {
         List<TrainingSession> thursdaySessions = timetable.getTrainingSessionsForDay(DayOfWeek.THURSDAY);
         assertEquals(2, thursdaySessions.size());
 
-        TrainingSession thursdaySession13 = timetable.getTrainingSessionsForDayAndTime(
+        List<TrainingSession> thursdaySession13 = timetable.getTrainingSessionsForDayAndTime(
                 DayOfWeek.THURSDAY, new TimeOfDay(13, 0)
         );
-        TrainingSession thursdaySession20 = timetable.getTrainingSessionsForDayAndTime(
+        List<TrainingSession> thursdaySession20 = timetable.getTrainingSessionsForDayAndTime(
                 DayOfWeek.THURSDAY, new TimeOfDay(20, 0)
         );
 
@@ -79,33 +79,37 @@ public class TimetableTest {
     void testGetTrainingSessionsForDayAndTime() {
         Timetable timetable = new Timetable();
 
-        Group group = new Group("Акробатика для детей", Age.CHILD, 60);
-        Coach coach = new Coach("Васильев", "Николай", "Сергеевич");
-        TrainingSession singleTrainingSession = new TrainingSession(group, coach,
+        Group groupChild = new Group("Акробатика для детей", Age.CHILD, 60);
+        Group groupAdult = new Group("Акробатика для взрослых", Age.ADULT, 90);
+        Coach coachA = new Coach("Васильев", "Николай", "Сергеевич");
+        Coach coachB = new Coach("Сидоров", "Пётр", "Николаевич");
+
+        TrainingSession firstTrainingSession = new TrainingSession(groupChild, coachA,
+                DayOfWeek.MONDAY, new TimeOfDay(13, 0));
+        TrainingSession secondTrainingSession = new TrainingSession(groupAdult, coachB,
                 DayOfWeek.MONDAY, new TimeOfDay(13, 0));
 
-        timetable.addNewTrainingSession(singleTrainingSession);
+        timetable.addNewTrainingSession(firstTrainingSession);
+        timetable.addNewTrainingSession(secondTrainingSession);
 
         List<TrainingSession> mondaySessions = timetable.getTrainingSessionsForDay(DayOfWeek.MONDAY);
-        assertEquals(1, mondaySessions.size());
+        assertEquals(2, mondaySessions.size());
 
-        //Проверить, что за понедельник в 13:00 вернулось одно занятие
-        TrainingSession sessionAt13 = timetable.getTrainingSessionsForDayAndTime(
+
+        List<TrainingSession> sessionsAt13 = timetable.getTrainingSessionsForDayAndTime(
                 DayOfWeek.MONDAY,
                 new TimeOfDay(13, 0)
         );
-        assertNotNull(sessionAt13, "Занятие в понедельник в 13:00 должно быть найдено");
+        assertEquals(2, sessionsAt13.size());
+        assertTrue(sessionsAt13.contains(firstTrainingSession));
+        assertTrue(sessionsAt13.contains(secondTrainingSession));
 
-        assertEquals(13, sessionAt13.getTimeOfDay().getHours());
-        assertEquals(0, sessionAt13.getTimeOfDay().getMinutes());
-
-        //Проверить, что за понедельник в 14:00 не вернулось занятий
-        TrainingSession sessionAt14 = timetable.getTrainingSessionsForDayAndTime(
+        List<TrainingSession> sessionAt14 = timetable.getTrainingSessionsForDayAndTime(
                 DayOfWeek.MONDAY,
                 new TimeOfDay(14, 0)
         );
-        assertNull(sessionAt14, "Не должно быть занятий в понедельник в 14:00");
-
+        assertEquals(0, sessionAt14.size(), "Не должно быть занятий в понедельник в 14:00");
+        assertNotSame(null, sessionAt14);
     }
 
     @Test

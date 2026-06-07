@@ -11,7 +11,7 @@ public class Pair<F, S> {
         this.second = second;
     }
 
-    public F getFisrt() {
+    public F getFirst() {
         return fisrt;
     }
 
